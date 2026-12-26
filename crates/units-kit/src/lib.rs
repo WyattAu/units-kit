@@ -16,7 +16,7 @@
 //! Every constant here is **exact by definition**, not a measured value:
 //! SI/IEC prefixes are defined by their standards, the Julian year
 //! (365.25 days) is exact by IAU definition, and the Gregorian mean year
-//! is exact arithmetic over the 400-year cycle (146_097 days). Nothing
+//! is exact arithmetic over the 400-year cycle (`146_097` days). Nothing
 //! in this crate depends on platform, locale, or hardware.
 //!
 //! This crate does **not** cover: physical constants measured by

@@ -3,7 +3,7 @@
 //! Second-tier values are exact by civil-time definition: the minute,
 //! hour, day, and week are defined as fixed second counts; the Julian
 //! year is exactly 365.25 days (IAU); the Gregorian mean year is exact
-//! arithmetic over the 400-year cycle (146_097 days / 400). No value
+//! arithmetic over the 400-year cycle (`146_097` days / 400). No value
 //! here is a measurement.
 //!
 //! Deliberately absent: [`MONTH`](self) (4 to 5 weeks depending on the
@@ -36,7 +36,7 @@ pub const SECS_PER_WEEK: u64 = 7 * SECS_PER_DAY;
 /// julian year, epoch-independent).
 pub const SECS_PER_JULIAN_YEAR: u64 = 31_557_600;
 /// Seconds per Gregorian mean year: the 400-year Gregorian cycle is
-/// exactly 146_097 days, so the mean is exactly 365.2425 days
-/// (31_556_952 s). Use for rate normalization across multi-century
+/// exactly `146_097` days, so the mean is exactly 365.2425 days
+/// (`31_556_952` s). Use for rate normalization across multi-century
 /// spans; use the Julian year for astronomy-domain rates.
 pub const SECS_PER_GREGORIAN_MEAN_YEAR: u64 = 31_556_952;

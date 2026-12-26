@@ -25,7 +25,7 @@ pub const PB: u64 = 1_000 * TB;
 /// `u64`; `u64::MAX` ≈ 18.45 EB).
 pub const EB: u64 = 1_000 * PB;
 
-/// IEC kibibyte: 2<sup>10</sup> = 1_024 bytes, exact by IEC 80000-13.
+/// IEC kibibyte: 2<sup>10</sup> = `1_024` bytes, exact by `IEC 80000-13`.
 pub const KIB: u64 = 1_024;
 /// IEC mebibyte: 2<sup>20</sup> bytes.
 pub const MIB: u64 = 1_024 * KIB;
