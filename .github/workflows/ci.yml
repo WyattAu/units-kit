@@ -1,0 +1,29 @@
+# Estate tier-B gate matrix: pedantic clippy, coverage, machete.
+# No miri job: the crate is pure const declarations (no runtime behavior
+# to interpret); no kani job: nothing here is a model-checkable state
+# machine. The const assertions in tests/definitions.rs are the spec.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  schedule:
+    - cron: "0 6 1 * *" # monthly bitrot
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@d4917eaa5a21c30ae12afc67184ec5c80d87381f # kit-v1
+    with:
+      tier: b
+      all-features: true
+      machete: true

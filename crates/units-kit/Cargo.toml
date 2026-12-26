@@ -1,0 +1,35 @@
+[package]
+name = "units-kit"
+# crates.io squatter note: `units` is an abandoned 2015 crate (0.1.0, last
+# updated 2015-12-11, no meaningful contact path), so the published package
+# name gains the estate -kit suffix. The lib target stays `units` so
+# consumer call sites read `units::bytes::MIB` / `units::time::SECS_PER_DAY`.
+description = "Unit-scale constants: SI/binary byte sizes and exact time durations, one home, no silent re-derivation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+keywords = ["units", "constants", "bytes", "time", "no-std"]
+categories = ["no-std", "development-tools"]
+
+[lib]
+name = "units"
+
+[dependencies]
+# zero runtime deps: const declarations only
+
+[dev-dependencies]
+# none: tests are const assertions and integer arithmetic from core
+
+[lints]
+workspace = true
+
+[package.metadata.layers]
+tier = "L0" # zero estate deps: leaf position, every repo can adopt
+
+[package.metadata.notes]
+hot-path = "no panics, no unsafe, no_std, zero runtime and zero dev deps"
+provenance = "every constant is exact by definition (SI/IEC/IAU/Gregorian-cycle arithmetic); provenance stated on each item"
+refusals = "no MONTH (ambiguous by design), no bare YEAR, no bits (bytes only), no formatters/parsers/dimensional analysis (one concern)"
