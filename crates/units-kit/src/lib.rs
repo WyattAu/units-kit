@@ -37,4 +37,5 @@
 #![forbid(unsafe_code)]
 
 pub mod bytes;
+pub mod limits;
 pub mod time;

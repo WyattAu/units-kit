@@ -28,9 +28,11 @@ designed.
 - `no_std`, no `unsafe`, zero runtime deps, zero dev deps (tests are
   const assertions and core integer arithmetic). The const assertions
   in `tests/definitions.rs` compile the spec into every build.
-- Constants are `u64`; `as usize` is exact on 64-bit targets and
-  **truncates silently** on 16/32-bit targets for the PB/EB/PIB/EIB
-  tier — cast only what fits, or gate on `target_pointer_width`.
+- Constants in `bytes`/`time` are `u64`; `as usize` truncates silently
+  on 16/32-bit targets for the PB/EB/PIB/EIB tier. Limit-style call
+  sites use the `limits` module instead (`const MAX: usize =
+  100 * limits::MIB`) — exact on 64-bit, loud compile error on
+  narrower targets, never silent.
 - Refused by design: `MONTH` (ambiguous), bare `YEAR` (say which), bit
   constants (bytes only), formatters/parsers/dimensional analysis
   (one concern).
@@ -46,9 +48,9 @@ designed.
 ## Usage
 
 ```rust
-use units::bytes::{MIB};
+use units::limits::MIB;
 use units::time::SECS_PER_DAY;
 
-const MAX_WASM_SIZE: u64 = 100 * MIB;
+const MAX_WASM_SIZE: usize = 100 * MIB;
 const TTL_SECS: u64 = 30 * SECS_PER_DAY;
 ```

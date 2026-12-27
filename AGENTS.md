@@ -22,9 +22,10 @@ tier-A lints.
   a survey note stating who consumes it.
 - Refused by design, absent on purpose: `MONTH` (ambiguous 28–31 days),
   bare `YEAR` (call Julian or Gregorian-mean), bits (bytes only —
-  bit-tier constants invite `KB`/`Kb` confusion), `usize` variants
-  (silent truncation on 32-bit; the `u64`-with-caveat model in lib.rs
-  is the honest shape).
+  bit-tier constants invite `KB`/`Kb` confusion). `usize` mirrors exist
+  only as the `limits` module, with the loud-const-overflow rationale
+  (0.2.0): never `as`-cast the `bytes` consts to usize at call sites —
+  switch the import instead.
 - Money is owned by `decimal-money`; calendar dates by `civil-date`;
   physical constants have no tier here until EP-3 evidence (≥3
   consumers) exists — the survey found zero duplication as of

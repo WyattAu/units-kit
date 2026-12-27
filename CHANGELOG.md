@@ -2,6 +2,21 @@
 
 All notable changes to units-kit. Format: Keep a Changelog; versioning: semver.
 
+## [0.2.0] - 2026-12-27
+
+### Added
+
+- `units::limits`: `usize` mirrors of the byte-size constants for
+  limit-style call sites (`const MAX: usize = 100 * limits::MIB`). On
+  64-bit targets exact; on narrower targets oversized constants fail
+  const-evaluation at the use site — loud by design, never silently
+  truncated. Supersedes the 0.1.0 "no usize variants" refusal: the
+  adoption sweep showed limit sites are the dominant shape, and the
+  `as usize` alternative truncates quietly on 32-bit and trips
+  `clippy::unnecessary_cast` on 64-bit.
+- First crates.io publish (name `units-kit`; crates.io `units` is a
+  2015 squatter).
+
 ## [0.1.0] - 2026-12-26
 
 ### Added
