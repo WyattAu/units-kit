@@ -1,0 +1,30 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:6be927af-9a71-589a-a54a-5a817ea46867",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "bom-ref": "pkg:crates.io/units-kit@0.2.0",
+      "name": "units-kit",
+      "version": "0.2.0",
+      "purl": "pkg:crates.io/units-kit@0.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "description": "Unit-scale constants: SI/binary byte sizes and exact time durations (zero runtime dependencies)"
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "pkg:crates.io/units-kit@0.2.0",
+      "dependsOn": []
+    }
+  ]
+}
