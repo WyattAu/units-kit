@@ -19,12 +19,25 @@ pub const MB: usize = 1_000 * KB;
 /// SI gigabyte: 10<sup>9</sup> bytes.
 pub const GB: usize = 1_000 * MB;
 /// SI terabyte: 10<sup>12</sup> bytes.
+///
+/// On 32-bit targets `usize` cannot hold 10<sup>12</sup>, so the constant
+/// saturates to `usize::MAX` (a 32-bit device physically cannot store a
+/// terabyte, so any limit stated in TB behaves as "unbounded" there).
+#[cfg(target_pointer_width = "64")]
 pub const TB: usize = 1_000 * GB;
+#[cfg(target_pointer_width = "32")]
+pub const TB: usize = usize::MAX;
 /// SI petabyte: 10<sup>15</sup> bytes.
+#[cfg(target_pointer_width = "64")]
 pub const PB: usize = 1_000 * TB;
+#[cfg(target_pointer_width = "32")]
+pub const PB: usize = usize::MAX;
 /// SI exabyte: 10<sup>18</sup> bytes (largest SI byte constant that
 /// fits 64-bit `usize`; `usize::MAX` ≈ 18.45 EB).
+#[cfg(target_pointer_width = "64")]
 pub const EB: usize = 1_000 * PB;
+#[cfg(target_pointer_width = "32")]
+pub const EB: usize = usize::MAX;
 
 /// IEC kibibyte: 2<sup>10</sup> = `1_024` bytes, exact by `IEC 80000-13`.
 pub const KIB: usize = 1_024;
@@ -33,12 +46,23 @@ pub const MIB: usize = 1_024 * KIB;
 /// IEC gibibyte: 2<sup>30</sup> bytes.
 pub const GIB: usize = 1_024 * MIB;
 /// IEC tebibyte: 2<sup>40</sup> bytes.
+#[cfg(target_pointer_width = "64")]
 pub const TIB: usize = 1_024 * GIB;
+/// IEC tebibyte on 32-bit: saturates to usize::MAX.
+#[cfg(target_pointer_width = "32")]
+pub const TIB: usize = usize::MAX;
 /// IEC pebibyte: 2<sup>50</sup> bytes.
+#[cfg(target_pointer_width = "64")]
 pub const PIB: usize = 1_024 * TIB;
+/// IEC pebibyte on 32-bit: saturates to usize::MAX.
+#[cfg(target_pointer_width = "32")]
+pub const PIB: usize = usize::MAX;
 /// IEC exbibyte: 2<sup>60</sup> bytes (largest IEC byte constant that
 /// fits 64-bit `usize`).
+#[cfg(target_pointer_width = "64")]
 pub const EIB: usize = 1_024 * PIB;
+#[cfg(target_pointer_width = "32")]
+pub const EIB: usize = usize::MAX;
 
 #[cfg(test)]
 mod tests {
