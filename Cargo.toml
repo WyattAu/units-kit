@@ -26,3 +26,8 @@ indexing_slicing = "deny"
 panic = "deny"
 module_name_repetitions = "allow"
 multiple_crate_versions = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
